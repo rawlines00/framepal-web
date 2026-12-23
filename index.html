@@ -13,9 +13,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Framepal">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" as="font" type="font/ttf" crossorigin href="m/78-SchibstedGrotesk_400Regular.ttf">
+<link rel="preload" as="font" type="font/ttf" crossorigin href="m/79-SchibstedGrotesk_500Medium.ttf">
+<link rel="preload" as="font" type="font/ttf" crossorigin href="m/80-SchibstedGrotesk_600SemiBold.ttf">
+<link rel="preload" as="font" type="font/ttf" crossorigin href="m/81-SchibstedGrotesk_700Bold.ttf">
+<link rel="preload" as="font" type="font/ttf" crossorigin href="m/82-SchibstedGrotesk_800ExtraBold.ttf">
 <style>
 html,body{height:100%;margin:0;background:#fff}
-body{overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+body{overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Langes Drücken auf Knöpfe markiert keinen Text, auf Bildern öffnet es kein Menü. Ein Rahmen erscheint nur bei der Tastatur. */
+[role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=slider],button,img,video{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+:focus{outline:none}
+:focus-visible:not(input):not(textarea){outline:2px solid #3FCF93;outline-offset:2px}
 #root{display:flex;height:100%;flex:1}
 /* Startanimation: Das Logo zeichnet sich, danach tauschen die beiden Figuren die Plätze, bis die App bereit ist. */
 #load{--a:#0B7A4E;--i:#fff;--s:#8FE6BF;--b:#fff;position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:var(--b);transition:opacity .25s;pointer-events:none}
@@ -43,5 +52,9 @@ if(a==='dark'||(a!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))
 <div id="root"></div>
 <div id="load" role="img" aria-label="Framepal lädt"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="var(--a)"/><g class="t"><g><path d="M5.7 13.4V9.3Q5.7 5.7 9.3 5.7H13" stroke="var(--i)"/><circle cx="5.7" cy="17.9" r="1.8" fill="var(--i)"/></g><g class="z" transform="rotate(180 12 12)"><path d="M5.7 13.4V9.3Q5.7 5.7 9.3 5.7H13" stroke="var(--s)"/><circle cx="5.7" cy="17.9" r="1.8" fill="var(--s)"/></g></g></svg></div>
 <script src="app.js" defer></script>
+<script>
+// Rettungsweg: Startet die App nach 15 Sekunden immer noch nicht, lässt sie sich frisch aus dem Netz laden.
+setTimeout(function(){var l=document.getElementById('load');if(!l||l.dataset.end)return;var b=document.createElement('button');b.textContent='Dauert zu lange? Neu laden';b.style.cssText='position:fixed;left:50%;bottom:18%;transform:translateX(-50%);border:0;border-radius:22px;padding:13px 20px;font:600 15px system-ui;background:var(--a);color:var(--i);pointer-events:auto;white-space:nowrap';b.onclick=function(){b.disabled=true;var go=function(){location.reload()};if(!navigator.onLine||!window.caches)return go();caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).then(go,go)};l.appendChild(b)},15000)
+</script>
 </body>
 </html>
