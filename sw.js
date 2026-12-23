@@ -1,5 +1,5 @@
-const BOX = 'framepal-app-f4c9160f1cb8';
-const BASE = ["./","app.js","manifest.webmanifest","icons/icon-192.png","m/70-BebasNeue_400Regular.ttf","m/71-Caveat_700Bold.ttf","m/72-PermanentMarker_400Regular.ttf","m/73-PlayfairDisplay_700Bold.ttf","m/74-SchibstedGrotesk_400Regular.ttf","m/75-SchibstedGrotesk_500Medium.ttf","m/76-SchibstedGrotesk_600SemiBold.ttf","m/77-SchibstedGrotesk_700Bold.ttf","m/78-SchibstedGrotesk_800ExtraBold.ttf","m/79-SpaceMono_700Bold.ttf","m/80-back-icon-mask.png","m/81-back-icon.png","m/82-clear-icon.png","m/83-close-icon.png","m/84-search-icon.png","m/85-korn.png"];
+const BOX = 'framepal-app-3e9e3cbd7249';
+const BASE = ["./","app.js","manifest.webmanifest","icons/icon-192.png","m/70-AmaticSC_700Bold.ttf","m/71-Bangers_400Regular.ttf","m/72-BebasNeue_400Regular.ttf","m/73-Caveat_700Bold.ttf","m/74-Pacifico_400Regular.ttf","m/75-PermanentMarker_400Regular.ttf","m/76-PlayfairDisplay_700Bold.ttf","m/77-Righteous_400Regular.ttf","m/78-SchibstedGrotesk_400Regular.ttf","m/79-SchibstedGrotesk_500Medium.ttf","m/80-SchibstedGrotesk_600SemiBold.ttf","m/81-SchibstedGrotesk_700Bold.ttf","m/82-SchibstedGrotesk_800ExtraBold.ttf","m/83-SpaceMono_700Bold.ttf","m/84-back-icon-mask.png","m/85-back-icon.png","m/86-clear-icon.png","m/87-close-icon.png","m/88-search-icon.png","m/89-korn.png"];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(BOX).then((c) => Promise.all(BASE.map((u) => fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(u); return c.put(u, r); })))).then(() => self.skipWaiting()));
 });
