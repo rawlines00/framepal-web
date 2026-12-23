@@ -24,6 +24,8 @@ body{overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transp
 /* Langes Drücken auf Knöpfe markiert keinen Text, auf Bildern öffnet es kein Menü. Ein Rahmen erscheint nur bei der Tastatur. */
 [role=button],[role=tab],[role=switch],[role=checkbox],[role=radio],[role=slider],button,img,video{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 :focus{outline:none}
+/* Schreibfelder bleiben auch innerhalb von Knöpfen beschreibbar (Safari) */
+input,textarea{-webkit-user-select:text!important;user-select:text!important}
 :focus-visible:not(input):not(textarea){outline:2px solid #3FCF93;outline-offset:2px}
 #root{display:flex;height:100%;flex:1}
 /* Startanimation: Das Logo zeichnet sich, danach tauschen die beiden Figuren die Plätze, bis die App bereit ist. */
