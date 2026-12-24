@@ -1,7 +1,7 @@
-const BOX = 'framepal-app-bba60b218814';
+const BOX = 'framepal-app-837184511477';
 const BASE = ["./","app.js","manifest.webmanifest","icons/icon-192.png","icons/badge-96.png","m/78-SchibstedGrotesk_400Regular.ttf","m/79-SchibstedGrotesk_500Medium.ttf","m/80-SchibstedGrotesk_600SemiBold.ttf","m/81-SchibstedGrotesk_700Bold.ttf","m/82-SchibstedGrotesk_800ExtraBold.ttf","m/84-back-icon-mask.png","m/85-back-icon.png","m/86-clear-icon.png","m/87-close-icon.png","m/88-search-icon.png","m/89-korn.png"];
 // Prüfsummen: Liefert der Server beim Veröffentlichen kurz noch alte Dateien, wird diese Ablage verworfen und später neu versucht.
-const SUM = {"./":"75846470d81c70b4c66a487e8c1adb0a017f8917a3a2c8fb7dcc2ebe3d660a52","app.js":"50bf7ff5d0998d05655b4cfa11370ea3313f235e87ce378c82a3257203f319f0"};
+const SUM = {"./":"75846470d81c70b4c66a487e8c1adb0a017f8917a3a2c8fb7dcc2ebe3d660a52","app.js":"7f8eea7ec8de6eb4952e9096f54044558d5ee553077a95407fc63b91c9e35b58"};
 const hex = async (r) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', await r.arrayBuffer()))].map((x) => x.toString(16).padStart(2, '0')).join('');
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(BOX).then((c) => Promise.all(BASE.map(async (u) => {
